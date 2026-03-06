@@ -1,0 +1,93 @@
+const nomeHeroi = "Gabriel"; 
+const classeHeroi = "Hacker"; 
+let vidaHeroi = 100;
+let ataqueBase = 15;
+let defesaBase = 10;
+
+console.log(`\n=== APRESENTAÇÃO ===`);
+console.log(`Conheça o herói ${nomeHeroi}, da formidável classe ${classeHeroi}!`);
+
+console.log(`Tipo de nomeHeroi: ${typeof nomeHeroi}`); 
+console.log(`Tipo de vidaHeroi: ${typeof vidaHeroi}`);
+
+console.log(`\n=== TESTE DE DANO ===`);
+let ataqueInimigo = 25; 
+
+let danoReal = ataqueInimigo - defesaBase; 
+
+if (danoReal < 0) { 
+    danoReal = 0; 
+}
+console.log(`O inimigo atacou! Dano calculado: ${danoReal}`); 
+
+console.log(`\n=== CLASSIFICAÇÃO DE NÍVEL ===`);
+
+if (vidaHeroi > 80) { 
+    console.log("Classificação (if/else): Lendário");
+} else if (vidaHeroi >= 40) { 
+    console.log("Classificação (if/else): Experiente");
+} else { 
+    console.log("Classificação (if/else): Crítico");
+}
+
+const statusTernario = vidaHeroi > 80 ? "Lendário" : (vidaHeroi >= 40 ? "Experiente" : "Crítico");
+console.log(`Classificação (Ternário): ${statusTernario}`);
+
+console.log(`\n=== TREINAMENTO ===`);
+
+for (let i = 1; i <= 5; i++) { 
+    ataqueBase += 2;
+}
+console.log(`Após 5 sessões de treino, o ataque base subiu para ${ataqueBase}.`);
+
+while (ataqueBase < 50) { 
+    ataqueBase += 5;
+}
+console.log(`Treino intenso concluído! Ataque maximizado para ${ataqueBase}.`);
+
+let batalhasTreino = 0;
+do { 
+    batalhasTreino++;
+    console.log(`Batalha simulada de treino número ${batalhasTreino} concluída.`);
+} while (batalhasTreino < 1);
+
+const calcularDano = (ataque, defesa) => { 
+    let dano = ataque - defesa;
+    return dano > 0 ? dano : 0;
+};
+
+const exibirStatus = function() { 
+    console.log(`[STATUS] ${nomeHeroi} | Vida: ${vidaHeroi}`);
+};
+
+const estaVivo = () => vidaHeroi > 0; 
+
+function atacar(poderAtaqueInimigo) { 
+    const danoSofrido = calcularDano(poderAtaqueInimigo, defesaBase);
+    vidaHeroi -= danoSofrido; 
+    console.log(`Inimigo ataca com ${poderAtaqueInimigo} de poder. ${nomeHeroi} sofre ${danoSofrido} de dano!`); // [cite: 68]
+}
+
+console.log(`\n=== BATALHA FINAL ===`);
+let inimigosDerrotados = 0;
+
+while (estaVivo() && inimigosDerrotados < 3) { 
+    console.log(`\n--- Turno contra o Inimigo ${inimigosDerrotados + 1} ---`);
+    
+    let ataqueGerado = Math.floor(Math.random() * 20) + 15;
+    
+    atacar(ataqueGerado); 
+    exibirStatus();
+
+    if (estaVivo()) {
+        console.log(`${nomeHeroi} contra-ataca implacavelmente e derrota o inimigo!`); 
+        inimigosDerrotados++;
+    }
+}
+
+console.log(`\n=== RESULTADO ===`);
+if (estaVivo()) { 
+    console.log("Vitória épica!"); 
+} else {
+    console.log("Game Over"); 
+}
